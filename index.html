@@ -1,0 +1,1563 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Letters ♡ | Birthday</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background:
+        radial-gradient(circle at 12% 15%, rgba(224,205,207,.55), transparent 28%),
+        radial-gradient(circle at 88% 80%, rgba(204,218,194,.55), transparent 30%),
+        linear-gradient(135deg, #faf5ec, #f3ede2);
+
+    color: #626b59;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+
+/* =====================================================
+   GENERAL
+===================================================== */
+
+.page {
+    min-height: 100vh;
+    width: 100%;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    padding: 65px 20px;
+
+    overflow: hidden;
+}
+
+.page.active {
+    display: flex;
+}
+
+.card {
+    width: 100%;
+    max-width: 590px;
+
+    text-align: center;
+
+    position: relative;
+    z-index: 5;
+
+    animation: pageIn .8s ease;
+}
+
+.logo {
+    direction: ltr;
+
+    font-size: 29px;
+    letter-spacing: 2px;
+
+    color: #68735d;
+
+    margin-bottom: 35px;
+}
+
+.logo-heart {
+    font-size: 22px;
+    margin-left: 5px;
+}
+
+.small {
+    font-family: Arial, sans-serif;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    color: #9a9c91;
+
+    margin-bottom: 20px;
+}
+
+h1 {
+    margin: 0;
+
+    font-size: clamp(40px, 10vw, 68px);
+
+    line-height: 1.25;
+
+    font-weight: normal;
+
+    color: #606958;
+}
+
+h2 {
+    margin: 10px 0 20px;
+
+    font-size: clamp(28px, 7vw, 42px);
+
+    line-height: 1.45;
+
+    font-weight: normal;
+
+    color: #606958;
+}
+
+p {
+    font-size: 17px;
+
+    line-height: 2;
+
+    color: #77786f;
+}
+
+button {
+    border: none;
+
+    background: #7d8b71;
+    color: white;
+
+    border-radius: 50px;
+
+    padding: 15px 37px;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    margin-top: 20px;
+
+    box-shadow:
+        0 9px 24px rgba(90,105,80,.17);
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 13px 30px rgba(90,105,80,.22);
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+
+/* =====================================================
+   DECORATION
+===================================================== */
+
+.decor {
+    position: absolute;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.decor.one {
+    width: 230px;
+    height: 230px;
+
+    top: -110px;
+    left: -75px;
+
+    background: rgba(226,207,209,.65);
+}
+
+.decor.two {
+    width: 190px;
+    height: 190px;
+
+    bottom: -80px;
+    right: -65px;
+
+    background: rgba(208,220,199,.65);
+}
+
+.decor.dots {
+    width: 7px;
+    height: 7px;
+
+    top: 22%;
+    right: 12%;
+
+    background: #b7c3ad;
+
+    box-shadow:
+        40px 35px #d7c0c3,
+        -65px 70px #d5cbbd,
+        90px 105px #c7d4bf,
+        -100px -50px #dfc8c9;
+}
+
+
+/* =====================================================
+   HOME
+===================================================== */
+
+.home-card {
+
+    position: relative;
+
+    padding: 60px 30px 55px;
+
+    background: rgba(255,255,255,.53);
+
+    border-radius: 40px;
+
+    border: 1px solid rgba(120,130,110,.16);
+
+    box-shadow:
+        0 30px 80px rgba(75,70,60,.09);
+
+}
+
+.home-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 12px;
+
+    border:
+        1px solid rgba(120,130,110,.12);
+
+    border-radius: 31px;
+
+    pointer-events: none;
+
+}
+
+.home-card::after {
+
+    content: "♡";
+
+    position: absolute;
+
+    top: 25px;
+    left: 30px;
+
+    font-size: 15px;
+
+    color: #c6aeb1;
+
+}
+
+.home-line {
+
+    width: 55px;
+    height: 1px;
+
+    background: #a2ac96;
+
+    margin: 30px auto;
+
+}
+
+.open-text {
+
+    font-size: 14px;
+
+    color: #92948b;
+
+}
+
+
+/* =====================================================
+   STATIC BALLOONS
+===================================================== */
+
+.balloon-static {
+
+    position: absolute;
+
+    width: 60px;
+    height: 76px;
+
+    border-radius: 50%;
+
+    opacity: .72;
+
+    animation: sway 3s ease-in-out infinite alternate;
+
+}
+
+.balloon-static::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 72px;
+    left: 50%;
+
+    width: 1px;
+    height: 100px;
+
+    background: #aaa99e;
+
+}
+
+.balloon-static.a {
+
+    background: #d8c1c4;
+
+    left: 5%;
+    top: 17%;
+
+}
+
+.balloon-static.b {
+
+    background: #c8d5be;
+
+    right: 5%;
+    top: 25%;
+
+    animation-delay: .7s;
+
+}
+
+.balloon-static.c {
+
+    background: #ded0bd;
+
+    right: 13%;
+    bottom: 14%;
+
+    animation-delay: 1.2s;
+
+}
+
+@keyframes sway {
+
+    from {
+        transform: rotate(-5deg) translateY(0);
+    }
+
+    to {
+        transform: rotate(5deg) translateY(-10px);
+    }
+
+}
+
+
+/* =====================================================
+   FLYING BALLOONS
+===================================================== */
+
+.balloon {
+
+    position: fixed;
+
+    bottom: -130px;
+
+    width: 59px;
+    height: 75px;
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    z-index: 30;
+
+    animation:
+        floatUp linear forwards;
+
+    transition:
+        transform .15s ease;
+
+}
+
+.balloon:hover {
+
+    transform: scale(1.08);
+
+}
+
+.balloon::before {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: -4px;
+    left: 25px;
+
+    width: 8px;
+    height: 8px;
+
+    background: inherit;
+
+    transform: rotate(45deg);
+
+}
+
+.balloon::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 72px;
+    left: 50%;
+
+    width: 1px;
+    height: 85px;
+
+    background: #999;
+
+}
+
+@keyframes floatUp {
+
+    from {
+        transform:
+            translateY(0)
+            rotate(-6deg);
+    }
+
+    to {
+        transform:
+            translateY(-125vh)
+            rotate(7deg);
+    }
+
+}
+
+
+/* =====================================================
+   BALLOON PAGE
+===================================================== */
+
+.balloon-box {
+
+    margin: 35px auto;
+
+    padding: 32px 20px;
+
+    border-radius: 32px;
+
+    background: rgba(255,255,255,.44);
+
+    border:
+        1px solid rgba(120,130,110,.13);
+
+    box-shadow:
+        0 18px 50px rgba(80,75,65,.06);
+
+}
+
+#balloonMessage {
+
+    font-size: 24px;
+
+    color: #78836c;
+
+}
+
+
+/* =====================================================
+   CAKE
+===================================================== */
+
+.cake-card {
+
+    padding: 45px 20px;
+
+    background: rgba(255,255,255,.47);
+
+    border-radius: 40px;
+
+    border:
+        1px solid rgba(120,130,110,.13);
+
+    box-shadow:
+        0 22px 65px rgba(80,75,65,.07);
+
+}
+
+.cake-glow {
+
+    width: 270px;
+    height: 270px;
+
+    margin: 0 auto;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(231,213,190,.40),
+            rgba(231,213,190,0) 70%
+        );
+
+}
+
+.cake {
+
+    position: relative;
+
+    width: 220px;
+    height: 190px;
+
+}
+
+.cake-base {
+
+    position: absolute;
+
+    bottom: 10px;
+    left: 15px;
+
+    width: 190px;
+    height: 80px;
+
+    border-radius:
+        15px
+        15px
+        25px
+        25px;
+
+    background: #dfc5b4;
+
+    box-shadow:
+        0 10px 0 rgba(180,150,130,.12);
+
+}
+
+.cake-layer {
+
+    position: absolute;
+
+    bottom: 65px;
+    left: 25px;
+
+    width: 170px;
+    height: 55px;
+
+    border-radius: 17px;
+
+    background: #ead9c8;
+
+}
+
+.cake-cream {
+
+    position: absolute;
+
+    bottom: 98px;
+    left: 15px;
+
+    width: 190px;
+    height: 45px;
+
+    border-radius: 50%;
+
+    background: #fffaf3;
+
+}
+
+.cake-cream::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 28px;
+    bottom: -12px;
+
+    width: 28px;
+    height: 28px;
+
+    border-radius: 50%;
+
+    background: #fffaf3;
+
+    box-shadow:
+        55px 5px #fffaf3,
+        110px -2px #fffaf3;
+
+}
+
+.candle {
+
+    position: absolute;
+
+    bottom: 126px;
+    left: 104px;
+
+    width: 11px;
+    height: 55px;
+
+    border-radius: 6px;
+
+    background: #a9b69d;
+
+}
+
+.flame {
+
+    position: absolute;
+
+    bottom: 175px;
+    left: 100px;
+
+    width: 20px;
+    height: 29px;
+
+    background: #e4aa70;
+
+    border-radius:
+        50%
+        50%
+        45%
+        45%;
+
+    animation:
+        flame .7s infinite alternate;
+
+}
+
+.flame.off {
+    display: none;
+}
+
+@keyframes flame {
+
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform:
+            scale(.8)
+            translateY(2px);
+    }
+
+}
+
+
+/* =====================================================
+   LETTER
+===================================================== */
+
+.letter {
+
+    position: relative;
+
+    padding: 52px 30px;
+
+    background:
+        linear-gradient(
+            rgba(255,253,247,.98),
+            rgba(250,245,234,.98)
+        );
+
+    border-radius: 7px;
+
+    box-shadow:
+        0 30px 80px rgba(70,65,55,.14);
+
+    border:
+        1px solid rgba(130,115,90,.13);
+
+}
+
+.letter::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 13px;
+
+    border:
+        1px solid rgba(130,115,90,.10);
+
+    pointer-events: none;
+
+}
+
+.to-from {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    direction: ltr;
+
+    margin-bottom: 30px;
+
+    padding-bottom: 20px;
+
+    border-bottom:
+        1px solid rgba(120,120,105,.12);
+
+    font-family: Arial, sans-serif;
+
+    font-size: 11px;
+
+    color: #999a91;
+
+}
+
+.to-from strong {
+
+    display: block;
+
+    margin-top: 5px;
+
+    color: #69735f;
+
+    font-size: 12px;
+
+}
+
+.letter-top {
+
+    width: 48px;
+    height: 1px;
+
+    background: #9da78f;
+
+    margin: 0 auto 28px;
+
+}
+
+.letter p {
+
+    margin: 18px 0;
+
+}
+
+.signature {
+
+    margin-top: 38px;
+
+    padding-top: 25px;
+
+    border-top:
+        1px solid rgba(120,120,105,.15);
+
+    color: #69735f;
+
+    font-size: 17px;
+
+}
+
+.final-mark {
+
+    margin-top: 28px;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 8px;
+
+    letter-spacing: 2px;
+
+    color: #b6b3aa;
+
+}
+
+
+/* =====================================================
+   CONFETTI
+===================================================== */
+
+.confetti {
+
+    position: fixed;
+
+    top: -20px;
+
+    width: 7px;
+    height: 13px;
+
+    z-index: 100;
+
+    animation:
+        fall 3s linear forwards;
+
+}
+
+@keyframes fall {
+
+    to {
+
+        transform:
+            translateY(110vh)
+            rotate(650deg);
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* =====================================================
+   PAGE ANIMATION
+===================================================== */
+
+@keyframes pageIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .page {
+
+        padding:
+            55px
+            17px;
+
+    }
+
+    .logo {
+
+        font-size: 26px;
+
+    }
+
+    .home-card {
+
+        padding:
+            50px
+            20px;
+
+    }
+
+    .balloon-static {
+
+        transform:
+            scale(.72);
+
+    }
+
+    .letter {
+
+        padding:
+            42px
+            23px;
+
+    }
+
+    .letter p {
+
+        font-size: 16px;
+
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HOME
+===================================================== -->
+
+<section class="page active" id="home">
+
+    <div class="decor one"></div>
+    <div class="decor two"></div>
+    <div class="decor dots"></div>
+
+    <div class="balloon-static a"></div>
+    <div class="balloon-static b"></div>
+    <div class="balloon-static c"></div>
+
+
+    <div class="card">
+
+        <div class="home-card">
+
+            <div class="logo">
+                Letters
+                <span class="logo-heart">♡</span>
+            </div>
+
+            <div class="small">
+                A LITTLE BIRTHDAY SURPRISE
+            </div>
+
+            <h1>
+                عندي لك شيء<br>
+                صغير يا لجين...
+            </h1>
+
+            <div class="home-line"></div>
+
+            <p>
+                شيء بسيط، بس معمول مخصوص لك.
+            </p>
+
+            <button onclick="startLetter()">
+                افتحيها
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     BALLOONS
+===================================================== -->
+
+<section class="page" id="balloonsPage">
+
+    <div class="decor one"></div>
+    <div class="decor two"></div>
+    <div class="decor dots"></div>
+
+
+    <div class="card">
+
+        <div class="logo">
+            Letters
+            <span class="logo-heart">♡</span>
+        </div>
+
+        <div class="small">
+            SOMETHING FOR YOU
+        </div>
+
+        <h2>
+            اليوم مو يوم عادي...
+        </h2>
+
+        <div class="balloon-box">
+
+            <p>
+                لأن اليوم يوم شخص مميز.
+            </p>
+
+            <p>
+                اضغطي على ثلاث بالونات
+            </p>
+
+            <p id="balloonMessage">
+                🎈
+            </p>
+
+        </div>
+
+        <button
+            id="balloonContinue"
+            onclick="showCake()"
+            style="display:none;">
+
+            كمّلي
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CAKE
+===================================================== -->
+
+<section class="page" id="cakePage">
+
+    <div class="decor one"></div>
+    <div class="decor two"></div>
+
+
+    <div class="card">
+
+        <div class="logo">
+            Letters
+            <span class="logo-heart">♡</span>
+        </div>
+
+        <div class="small">
+            MAKE A WISH
+        </div>
+
+        <h2>
+            كل عام وأنتِ بخير يا لجين
+        </h2>
+
+
+        <div class="cake-card">
+
+            <div class="cake-glow">
+
+                <div class="cake">
+
+                    <div class="cake-base"></div>
+
+                    <div class="cake-layer"></div>
+
+                    <div class="cake-cream"></div>
+
+                    <div class="candle"></div>
+
+                    <div
+                        class="flame"
+                        id="flame">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <p>
+                تمني أمنية قبل ما تطفين الشمعة.
+            </p>
+
+            <button onclick="blowCandle()">
+
+                اطفي الشمعة
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     LETTER
+===================================================== -->
+
+<section class="page" id="letterPage">
+
+    <div class="decor one"></div>
+    <div class="decor two"></div>
+
+
+    <div class="card">
+
+        <div class="logo">
+            Letters
+            <span class="logo-heart">♡</span>
+        </div>
+
+
+        <div class="letter">
+
+
+            <div class="to-from">
+
+                <div>
+
+                    TO
+
+                    <strong id="letterTo">
+                        لجين
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    FROM
+
+                    <strong id="letterFrom">
+                        نهى ♡
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="letter-top"></div>
+
+
+            <div class="small">
+                A LETTER JUST FOR YOU
+            </div>
+
+
+            <h2>
+                كل عام وأنتِ بخير يا لجين
+            </h2>
+
+
+            <p>
+                كل عام وانتي بخير يا صديقة الطفولة
+                الله يجعل أيامك كلها فرح وسعادة يارب 💓
+            </p>
+
+
+            <div class="signature">
+
+                من نهى ♡
+
+            </div>
+
+
+            <div class="final-mark">
+
+                MADE WITH LETTERS
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+
+/* =====================================================
+   ✏️ EASY CUSTOMIZATION
+===================================================== */
+
+const birthdayData = {
+
+    recipient: "لجين",
+
+    sender: "نهى ♡"
+
+};
+
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+const colors = [
+
+    "#c8d5bd",
+
+    "#e3c8c8",
+
+    "#d7cbbd",
+
+    "#cbd5c4"
+
+];
+
+let balloonsPopped = 0;
+
+
+/* =====================================================
+   SET PERSONAL DATA
+===================================================== */
+
+document.getElementById(
+    "letterTo"
+).textContent =
+    birthdayData.recipient;
+
+
+document.getElementById(
+    "letterFrom"
+).textContent =
+    birthdayData.sender;
+
+
+/* =====================================================
+   PAGE CONTROL
+===================================================== */
+
+function showPage(id) {
+
+    document
+        .querySelectorAll(".page")
+        .forEach(page => {
+
+            page.classList.remove("active");
+
+        });
+
+
+    document
+        .getElementById(id)
+        .classList.add("active");
+
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+
+/* =====================================================
+   START
+===================================================== */
+
+function startLetter() {
+
+    showPage("balloonsPage");
+
+    createBalloons();
+
+}
+
+
+/* =====================================================
+   BALLOONS
+===================================================== */
+
+function createBalloons() {
+
+    for (
+        let i = 0;
+        i < 8;
+        i++
+    ) {
+
+        setTimeout(() => {
+
+            const balloon =
+                document.createElement("div");
+
+
+            balloon.className =
+                "balloon";
+
+
+            balloon.style.left =
+                (
+                    4 +
+                    Math.random() * 90
+                ) + "vw";
+
+
+            balloon.style.background =
+                colors[
+                    Math.floor(
+                        Math.random() *
+                        colors.length
+                    )
+                ];
+
+
+            balloon.style.animationDuration =
+                (
+                    7 +
+                    Math.random() * 4
+                ) + "s";
+
+
+            balloon.onclick =
+                function() {
+
+                    popBalloon(balloon);
+
+                };
+
+
+            document.body
+                .appendChild(balloon);
+
+
+            setTimeout(() => {
+
+                balloon.remove();
+
+            }, 13000);
+
+
+        }, i * 500);
+
+    }
+
+}
+
+
+/* =====================================================
+   POP BALLOON
+===================================================== */
+
+function popBalloon(balloon) {
+
+    balloon.style.transform =
+        "scale(1.3)";
+
+
+    smallConfetti();
+
+
+    setTimeout(() => {
+
+        balloon.remove();
+
+    }, 100);
+
+
+    balloonsPopped++;
+
+
+    if (
+        balloonsPopped === 1
+    ) {
+
+        document.getElementById(
+            "balloonMessage"
+        ).textContent =
+            "واحدة...";
+
+    }
+
+
+    if (
+        balloonsPopped === 2
+    ) {
+
+        document.getElementById(
+            "balloonMessage"
+        ).textContent =
+            "باقي وحدة...";
+
+    }
+
+
+    if (
+        balloonsPopped >= 3
+    ) {
+
+        document.getElementById(
+            "balloonMessage"
+        ).textContent =
+            "اليوم يومك أنتِ ♡";
+
+
+        document.getElementById(
+            "balloonContinue"
+        ).style.display =
+            "inline-block";
+
+    }
+
+}
+
+
+/* =====================================================
+   CAKE
+===================================================== */
+
+function showCake() {
+
+    showPage("cakePage");
+
+}
+
+
+/* =====================================================
+   BLOW CANDLE
+===================================================== */
+
+function blowCandle() {
+
+    document
+        .getElementById("flame")
+        .classList.add("off");
+
+
+    bigConfetti();
+
+
+    setTimeout(() => {
+
+        showPage("letterPage");
+
+    }, 1200);
+
+}
+
+
+/* =====================================================
+   LETTER
+===================================================== */
+
+function showLetter() {
+
+    showPage("letterPage");
+
+    bigConfetti();
+
+}
+
+
+/* =====================================================
+   CONFETTI
+===================================================== */
+
+function smallConfetti() {
+
+    for (
+        let i = 0;
+        i < 10;
+        i++
+    ) {
+
+        const piece =
+            document.createElement("div");
+
+
+        piece.className =
+            "confetti";
+
+
+        piece.style.left =
+            (
+                35 +
+                Math.random() * 30
+            ) + "vw";
+
+
+        piece.style.background =
+            colors[
+                Math.floor(
+                    Math.random() *
+                    colors.length
+                )
+            ];
+
+
+        piece.style.animationDuration =
+            "2s";
+
+
+        document.body
+            .appendChild(piece);
+
+
+        setTimeout(() => {
+
+            piece.remove();
+
+        }, 2000);
+
+    }
+
+}
+
+
+/* =====================================================
+   BIG CONFETTI
+===================================================== */
+
+function bigConfetti() {
+
+    for (
+        let i = 0;
+        i < 40;
+        i++
+    ) {
+
+        setTimeout(() => {
+
+            const piece =
+                document.createElement("div");
+
+
+            piece.className =
+                "confetti";
+
+
+            piece.style.left =
+                Math.random() * 100 + "vw";
+
+
+            piece.style.background =
+                colors[
+                    Math.floor(
+                        Math.random() *
+                        colors.length
+                    )
+                ];
+
+
+            document.body
+                .appendChild(piece);
+
+
+            setTimeout(() => {
+
+                piece.remove();
+
+            }, 3000);
+
+
+        }, i * 20);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
+```
